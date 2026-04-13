@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>COTW Ultimate Save Editor</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Lokaler Browser-Editor</p>
+          <h1>COTW Ultimate Save Editor</h1>
+          <p class="hero-copy">
+            Save-Ordner finden, alle Save-Dateien laden, JSON bequem bearbeiten, automatische Backups mit Zeitstempel erstellen und direkte Schnellaktionen ausführen.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="autoDetectButton" class="button secondary" type="button">Automatisch finden</button>
+          <button id="pickFolderButton" class="button secondary" type="button">Ordner wählen</button>
+        </div>
+      </header>
+
+      <section class="toolbar-card">
+        <label class="field-group">
+          <span>Save-Ordner</span>
+          <input id="saveDirInput" list="discoveredDirs" type="text" placeholder="z. B. F:/Dokumente/Avalanche Studios/COTW/Saves/123456789" />
+          <datalist id="discoveredDirs"></datalist>
+        </label>
+        <button id="scanButton" class="button primary" type="button">Ordner laden</button>
+        <label class="field-group small">
+          <span>Dateien filtern</span>
+          <input id="filterInput" type="text" placeholder="Dateiname filtern ..." />
+        </label>
+      </section>
+
+      <div id="statusBox" class="status-box" data-tone="info">Bereit.</div>
+
+      <main class="layout-grid">
+        <aside class="sidebar">
+          <div class="panel-header">
+            <h2>Save-Dateien</h2>
+          </div>
+          <div id="fileList" class="file-list"></div>
+        </aside>
+
+        <section class="editor-panel">
+          <div class="panel-header editor-header">
+            <div>
+              <div class="title-row">
+                <h2 id="fileTitle">Keine Datei geladen</h2>
+                <span id="dirtyBadge" class="dirty-badge" hidden>Ungespeichert</span>
+              </div>
+              <p id="fileSubtitle">Wähle links eine Save-Datei aus.</p>
+            </div>
+            <div class="action-row">
+              <button id="reloadButton" class="button secondary" type="button">Neu laden</button>
+              <button id="formatButton" class="button secondary" type="button">JSON formatieren</button>
+              <button id="maxCashButton" class="button accent" type="button">Cash = 999.999.999</button>
+              <button id="zeroWeaponsButton" class="button accent" type="button">Waffen/Ausrüstung = 0</button>
+              <button id="saveButton" class="button primary" type="button" disabled>Direkt speichern</button>
+            </div>
+          </div>
+
+          <div id="metadataGrid" class="metadata-grid"></div>
+
+          <div class="editor-card">
+            <textarea id="jsonEditor" spellcheck="false" placeholder="Hier erscheint die geladene Save-JSON."></textarea>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="./client.js"></script>
+  </body>
+</html>

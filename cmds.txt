@@ -1,0 +1,7 @@
+py cotw_save_tool.py unpack "F:/Dokumente/Avalanche Studios/COTW/Saves/76561197960270388/thp_player_profile_adf" "F:/Dokumente/React_Native_Projects/cotw_save_tools/out"
+
+py zero_equipment_owned.py "F:/Dokumente/React_Native_Projects/cotw_save_tools/out/thp_player_profile_adf.json"
+
+py cotw_save_tool.py repack-inplace "F:/Dokumente/Avalanche Studios/COTW/Saves/76561197960270388/thp_player_profile_adf" "F:/Dokumente/React_Native_Projects/cotw_save_tools/out/thp_player_profile_adf.json"
+
+
